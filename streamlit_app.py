@@ -9,7 +9,7 @@ from openphish_eu_api import OpenPhishEU
 st.set_page_config(page_title="IC-Shield AI", page_icon="🛡️", layout="wide")
 st.title("🛡️ IC-Shield AI")
 st.subheader("Your Smart Digital Safety Companion")
-st.caption("Demo V4  ·  Indonesian message classifier  ·  TF-IDF + Logistic Regression")
+st.caption("Demo V4.1  ·  Indonesian message classifier  ·  TF-IDF + Logistic Regression")
 st.info("Gunakan pesan contoh. Jangan masukkan data pribadi, kata sandi, OTP atau tautan rahasia. Teks diproses di server demo.")
 
 with st.expander("Tentang dan batasan aplikasi"):
@@ -32,7 +32,7 @@ GSB_KEY = secret("GOOGLE_SAFEBROWSING_API_KEY")
 
 @st.cache_resource
 def load_model():
-    return joblib.load(Path(__file__).with_name("ic_shield_model_v4.pkl"))
+    return joblib.load(Path(__file__).with_name("ic_shield_model_v41_candidate.pkl"))
 
 def extract_urls(text):
     found = re.findall(r"""https?://[^\s<>"']+|www\.[^\s<>"']+""", text, flags=re.I)
@@ -219,7 +219,7 @@ with tab1:
                     st.info("Pesan memuat tautan. Tautan belum diperiksa.")
                     st.write("Salin tautan ke tab Pemeriksaan URL untuk pemeriksaan terpisah.")
             except FileNotFoundError:
-                st.error("File ic_shield_model_v4.pkl tidak ditemukan. Letakkan di folder aplikasi.")
+                st.error("File ic_shield_model_v41_candidate.pkl tidak ditemukan. Letakkan di folder aplikasi.")
             except Exception as e:
                 st.error("Model tidak dapat dijalankan.")
 
